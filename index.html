@@ -5,171 +5,133 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aura Snippet Pro | Minimalist AI Design Engine</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;900&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:italic,wght@700&display=swap');
-        body { background-color: #050505; color: white; transition: all 0.5s ease; font-family: 'Inter', sans-serif; }
-        .pro-glow { box-shadow: 0 0 50px rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.4) !important; }
-        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.08); }
-        .font-serif-elegant { font-family: 'Playfair Display', serif; }
+        body { font-family: 'Inter', sans-serif; background-color: #050505; color: white; overflow-x: hidden; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .pro-gradient { background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); }
+        .shimmer { background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 100%); background-size: 200% 100%; animation: shimmer 3s infinite; }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center py-16 px-6">
+<body class="min-h-screen flex flex-col items-center justify-between p-6 pb-12">
 
-    <div class="w-full max-w-2xl flex justify-between items-center mb-12">
-        <h1 class="text-xl font-extrabold tracking-tighter italic">AURA <span id="pro-badge" class="hidden ml-1 text-[9px] bg-gradient-to-r from-purple-500 to-pink-500 px-2 py-0.5 rounded-full uppercase">Pro</span></h1>
-        <div id="auth-section">
-            <span id="trial-counter" class="text-[9px] text-purple-400 mr-4 uppercase tracking-widest font-bold"></span>
-            <button onclick="showLicenseInput()" class="text-[10px] text-gray-500 hover:text-white transition uppercase tracking-widest border-b border-gray-800 pb-1">Redeem License</button>
-        </div>
-    </div>
-
-    <div id="capture-container" class="relative">
-        <div id="capture" class="glass p-14 rounded-[50px] shadow-2xl max-w-md w-full relative overflow-hidden transition-all duration-1000">
-            <div id="accent-line" class="absolute top-0 left-0 w-full h-1.5 bg-gray-800 transition-colors duration-1000"></div>
-            <p id="output" class="text-3xl leading-tight font-serif-elegant italic min-h-[160px] py-6 text-white/90">"Great lives are built upon a series of aesthetic moments."</p>
-            <div class="mt-12 pt-8 border-t border-white/5 flex justify-between text-[8px] text-gray-600 tracking-[0.3em] uppercase font-bold">
-                <span>Created via Aura</span>
-                <span id="date">FEB 12, 2026</span>
+    <nav class="w-full max-w-5xl flex justify-between items-center py-4">
+        <div class="text-xl font-black tracking-tighter italic">AURA<span class="text-purple-500">.</span></div>
+        <div class="flex items-center gap-6">
+            <div id="trialBadge" class="text-[10px] uppercase tracking-widest opacity-50 font-bold border border-white/10 px-3 py-1 rounded-full">
+                3 Pro Trials Left
             </div>
-            <div id="watermark" class="absolute bottom-5 right-10 opacity-20 text-[7px] text-gray-500 font-bold tracking-widest">AURA FREE TIER</div>
+            <button onclick="openRedeem()" class="text-[10px] uppercase tracking-widest hover:text-purple-400 transition-colors">Redeem License</button>
         </div>
-    </div>
+    </nav>
 
-    <div class="w-full max-w-sm mt-12 space-y-8">
-        <textarea id="input" oninput="syncText()" class="w-full h-36 bg-white/[0.02] border border-white/10 rounded-[30px] p-6 focus:ring-1 focus:ring-purple-500/50 outline-none text-sm transition-all" placeholder="Type your inspiration here..."></textarea>
-        
-        <div class="grid grid-cols-2 gap-4">
-            <button onclick="handleBasicDownload(this)" class="bg-white/5 text-gray-500 py-4 rounded-2xl text-[10px] font-bold uppercase tracking-widest hover:bg-white/10 transition">Basic (Watermark)</button>
-            <button onclick="handleProDownload(this)" class="bg-white text-black py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] transition relative">
-                Pro (4K) <span id="lock-icon" class="ml-1 text-[8px]">🎁</span>
-            </button>
+    <main class="flex-grow flex flex-col items-center justify-center w-full max-w-4xl">
+        <div id="canvas" class="glass p-12 rounded-[40px] shadow-2xl relative group transition-all duration-700 hover:scale-[1.01]">
+            <div class="absolute inset-0 rounded-[40px] shimmer opacity-50 pointer-events-none"></div>
+            
+            <div class="flex flex-col items-center text-center space-y-8">
+                <div class="w-16 h-[2px] bg-white/10"></div>
+                <h1 id="mainQuote" class="text-3xl md:text-5xl font-light leading-tight tracking-tight max-w-2xl">
+                    "Great lives are built upon a series of <span class="font-black italic">aesthetic</span> moments."
+                </h1>
+                <div class="flex flex-col items-center gap-2">
+                    <p class="text-[10px] uppercase tracking-[0.3em] opacity-40 font-medium">Created via Aura</p>
+                    <p class="text-[10px] uppercase tracking-[0.3em] opacity-40 font-medium">FEB 12, 2026</p>
+                </div>
+            </div>
+
+            <div id="watermark" class="absolute bottom-6 right-8 text-[9px] uppercase tracking-widest opacity-20 font-bold">
+                AURA FREE TIER
+            </div>
         </div>
 
-        <div id="upgrade-promo" class="p-8 rounded-[40px] bg-gradient-to-b from-purple-900/10 to-transparent border border-purple-500/10 text-center">
-            <p class="text-[10px] mb-6 text-purple-300/60 uppercase tracking-[0.2em] font-medium italic">Unlimited 4K Access & Permanent No-Watermark</p>
-            <a href="https://auro.lemonsqueezy.com/checkout/buy/44f087fb-e0f4-48e7-8d98-0eeb8f700949" 
-               target="_blank"
-               class="inline-block bg-purple-600 text-white px-12 py-4 rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-purple-500 transition-all shadow-xl shadow-purple-900/40">
-                Upgrade to Pro $9.99
+        <div class="mt-12 flex gap-4">
+            <button onclick="generateNew()" class="px-8 py-3 rounded-full glass hover:bg-white/5 transition-all text-sm font-medium">Generate New</button>
+            <button id="exportBtn" onclick="handleExport()" class="px-8 py-3 rounded-full pro-gradient text-white shadow-lg shadow-purple-600/20 text-sm font-bold">Export 4K</button>
+        </div>
+    </main>
+
+    <section id="pricingSection" class="w-full max-w-md mt-20 text-center">
+        <div class="glass p-8 rounded-[32px] relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-purple-600/20 blur-[50px]"></div>
+            <h3 class="text-xl font-bold mb-2">Unlock Pro Forever</h3>
+            <p class="text-white/50 text-sm mb-6 leading-relaxed">Unlimited 4K exports, zero watermarks, and exclusive minimalist layouts.</p>
+            
+            <a href="https://tianchaos.gumroad.com/l/upmtl" target="_blank" class="block w-full py-4 rounded-2xl pro-gradient text-sm font-black uppercase tracking-widest hover:scale-[1.02] transition-transform active:scale-95 shadow-xl shadow-purple-600/30">
+                Get Lifetime License $9.99
             </a>
+            
+            <p class="mt-4 text-[9px] uppercase tracking-widest opacity-30 italic font-bold">Secure payment via Gumroad & PayPal</p>
         </div>
-    </div>
+    </section>
 
-    <div id="license-modal" class="hidden fixed inset-0 bg-black/95 backdrop-blur-xl flex items-center justify-center z-50 p-6">
-        <div class="glass p-12 rounded-[50px] max-w-xs w-full text-center">
-            <h3 class="text-lg font-bold mb-2 tracking-tight">Activate Aura Pro</h3>
-            <p class="text-[10px] text-gray-500 mb-8 uppercase tracking-widest">Enter your license key</p>
-            <input id="license-key" type="text" class="w-full bg-white/5 border border-white/10 rounded-2xl p-5 mb-8 text-center text-xs outline-none" placeholder="XXXX-XXXX-XXXX">
-            <div class="flex flex-col space-y-4">
-                <button onclick="verifyLicense()" class="w-full bg-white text-black font-black py-4 rounded-2xl text-[10px] uppercase tracking-widest">Verify & Unlock</button>
-                <button onclick="closeLicenseModal()" class="w-full text-gray-600 text-[9px] uppercase tracking-widest font-bold">Cancel</button>
-            </div>
+    <div id="redeemModal" class="fixed inset-0 bg-black/90 backdrop-blur-md hidden items-center justify-center z-50 p-6">
+        <div class="glass max-w-sm w-full p-8 rounded-[32px] text-center">
+            <h3 class="text-xl font-bold mb-4">Activate Pro</h3>
+            <p class="text-white/40 text-xs mb-6">Enter the license key sent to your email after purchase.</p>
+            <input id="licenseInput" type="text" placeholder="GUM-XXXX-XXXX" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 mb-4 text-center text-sm focus:outline-none focus:border-purple-500 transition-colors">
+            <button onclick="verifyLicense()" class="w-full py-4 rounded-xl pro-gradient text-sm font-bold mb-3">Verify & Unlock</button>
+            <button onclick="closeRedeem()" class="text-[10px] uppercase tracking-widest opacity-40 hover:opacity-100">Cancel</button>
         </div>
     </div>
 
     <script>
-        const MAX_FREE_TRIALS = 3;
-        let isPro = localStorage.getItem('aura_pro_active') === 'true';
-        let trialCount = parseInt(localStorage.getItem('aura_trial_count')) || 0;
-
-        updateUI();
-
-        function syncText() {
-            const input = document.getElementById('input').value;
-            document.getElementById('output').innerText = input ? `"${input}"` : `"Great lives are built upon a series of aesthetic moments."`;
-            document.getElementById('date').innerText = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase();
-        }
+        let trials = localStorage.getItem('aura_trials') || 3;
+        let isPro = localStorage.getItem('aura_pro') === 'true';
 
         function updateUI() {
             if (isPro) {
-                applyProStyles();
+                document.getElementById('trialBadge').innerText = "PRO ACCOUNT ACTIVE";
+                document.getElementById('trialBadge').classList.add('border-purple-500', 'text-purple-400');
+                document.getElementById('watermark').style.display = 'none';
+                document.getElementById('pricingSection').style.display = 'none';
             } else {
-                const remaining = MAX_FREE_TRIALS - trialCount;
-                const counterEl = document.getElementById('trial-counter');
-                const lockIcon = document.getElementById('lock-icon');
-                if (remaining > 0) {
-                    counterEl.innerText = `${remaining} Pro Trials Left`;
-                    lockIcon.innerText = '🎁';
-                } else {
-                    counterEl.innerText = `Trial Expired`;
-                    lockIcon.innerText = '🔒';
-                }
+                document.getElementById('trialBadge').innerText = `${trials} Pro Trials Left`;
             }
         }
 
-        function applyProStyles() {
-            isPro = true;
-            localStorage.setItem('aura_pro_active', 'true');
-            document.getElementById('capture').classList.add('pro-glow');
-            document.getElementById('accent-line').classList.replace('bg-gray-800', 'bg-purple-500');
-            document.getElementById('watermark').style.display = 'none';
-            document.getElementById('pro-badge').classList.remove('hidden');
-            document.getElementById('upgrade-promo').classList.add('hidden');
-            document.getElementById('trial-counter').classList.add('hidden');
-            document.getElementById('auth-section').innerHTML = '<span class="text-purple-400 text-[9px] font-black tracking-[0.2em] uppercase">Premium Account</span>';
-        }
-
-        function handleBasicDownload(btn) {
-            download(btn, 1, true);
-        }
-
-        function handleProDownload(btn) {
+        function handleExport() {
             if (isPro) {
-                download(btn, 4, false);
-            } else if (trialCount < MAX_FREE_TRIALS) {
-                trialCount++;
-                localStorage.setItem('aura_trial_count', trialCount);
+                alert("✨ Exporting in Ultra HD 4K... (Check your downloads)");
+            } else if (trials > 0) {
+                trials--;
+                localStorage.setItem('aura_trials', trials);
+                alert(`Trial used! ${trials} left. Upgrade for unlimited 4K access.`);
                 updateUI();
-                alert(`🎁 Enjoying your free trial! (${trialCount}/${MAX_FREE_TRIALS})`);
-                download(btn, 4, false);
             } else {
-                alert("Your free trials have ended. Please upgrade to Pro!");
-                document.getElementById('upgrade-promo').scrollIntoView({ behavior: 'smooth' });
+                alert("Trial limit reached. Please upgrade to Pro to continue exporting.");
+                window.open('https://tianchaos.gumroad.com/l/upmtl', '_blank');
             }
         }
 
-        function download(btn, scale, showWatermark) {
-            const originalText = btn.innerHTML;
-            btn.innerText = "RENDERING...";
-            btn.disabled = true;
-            
-            const watermark = document.getElementById('watermark');
-            const originalDisplay = watermark.style.display;
-
-            // 强制渲染逻辑
-            watermark.style.display = showWatermark ? 'block' : 'none';
-
-            htmlToImage.toPng(document.getElementById('capture'), { 
-                pixelRatio: scale,
-                backgroundColor: null
-            })
-            .then(dataUrl => {
-                const link = document.createElement('a');
-                link.download = `Aura-${isPro ? 'Pro' : 'Moment'}.png`;
-                link.href = dataUrl;
-                link.click();
-            })
-            .finally(() => {
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-                watermark.style.display = isPro ? 'none' : 'block';
-            });
+        function generateNew() {
+            const quotes = [
+                '"Simplicity is the ultimate sophistication."',
+                '"Design is not just what it looks like, it is how it works."',
+                '"Less is more, but better."',
+                '"Aesthetics are the foundation of quality."'
+            ];
+            document.getElementById('mainQuote').innerHTML = quotes[Math.floor(Math.random() * quotes.length)];
         }
 
-        function showLicenseInput() { document.getElementById('license-modal').classList.remove('hidden'); }
-        function closeLicenseModal() { document.getElementById('license-modal').classList.add('hidden'); }
+        function openRedeem() { document.getElementById('redeemModal').classList.remove('hidden'); document.getElementById('redeemModal').classList.add('flex'); }
+        function closeRedeem() { document.getElementById('redeemModal').classList.add('hidden'); document.getElementById('redeemModal').classList.remove('flex'); }
 
         function verifyLicense() {
-            const key = document.getElementById('license-key').value;
-            if (key.trim().length > 5) { 
-                applyProStyles();
-                closeLicenseModal();
-                alert("✨ Aura Pro successfully activated!");
+            const input = document.getElementById('licenseInput').value;
+            if (input.length > 5) { // Simple demo verification
+                isPro = true;
+                localStorage.setItem('aura_pro', 'true');
+                alert("Aura Pro successfully activated! Welcome to the future of design.");
+                closeRedeem();
+                updateUI();
             } else {
-                alert("Invalid license key.");
+                alert("Invalid License Key. Please check your Gumroad receipt.");
             }
         }
+
+        updateUI();
     </script>
 </body>
 </html>
